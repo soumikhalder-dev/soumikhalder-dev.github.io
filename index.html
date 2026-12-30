@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="Soumik Khalder's personal portfolio. Exploring AI, technology, data analytics and software development.">
+
+<title>Soumik Khalder | Tech Portfolio</title>
+
+<style>
+:root{
+ --bg:#080b16;
+ --surface:#101629;
+ --card:#131c32;
+ --blue:#60a5fa;
+ --purple:#a78bfa;
+ --text:#f1f5f9;
+ --muted:#9ca3af;
+ --border:rgba(148,163,184,.15);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ line-height:1.7;
+ overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+
+.container{
+ width:min(1080px,90%);
+ margin:auto;
+}
+
+nav{
+ position:sticky;
+ top:0;
+ z-index:100;
+ background:rgba(8,11,22,.88);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--border);
+}
+
+.nav-inner{
+ height:70px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.logo{
+ font-size:23px;
+ font-weight:800;
+ background:linear-gradient(90deg,var(--blue),var(--purple));
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.nav-links{
+ display:flex;
+ gap:25px;
+ align-items:center;
+}
+
+.nav-links a{
+ font-size:13px;
+ color:var(--muted);
+ transition:.3s;
+}
+
+.nav-links a:hover{color:var(--blue)}
+
+.menu-btn{
+ display:none;
+ background:none;
+ color:white;
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:7px 11px;
+ font-size:20px;
+}
+
+.hero{
+ min-height:570px;
+ display:flex;
+ align-items:center;
+ position:relative;
+ overflow:hidden;
+}
+
+.glow{
+ position:absolute;
+ width:300px;
+ height:300px;
+ border-radius:50%;
+ background:#2563eb;
+ filter:blur(130px);
+ opacity:.18;
+ right:5%;
+ top:15%;
+ pointer-events:none;
+}
+
+.hero-content{position:relative;z-index:2}
+
+.eyebrow{
+ display:inline-block;
+ border:1px solid rgba(96,165,250,.3);
+ background:rgba(96,165,250,.08);
+ color:#93c5fd;
+ padding:7px 15px;
+ border-radius:30px;
+ font-size:12px;
+ letter-spacing:1px;
+ margin-bottom:25px;
+}
+
+.hero h1{
+ font-size:clamp(42px,8vw,76px);
+ line-height:1.13;
+ letter-spacing:-2px;
+ margin-bottom:18px;
+}
+
+.gradient{
+ background:linear-gradient(100deg,#60a5fa,#a78bfa);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.hero p{
+ max-width:600px;
+ color:var(--muted);
+ font-size:16px;
+ margin-bottom:27px;
+}
+
+.buttons{display:flex;gap:13px;flex-wrap:wrap}
+
+.btn{
+ padding:12px 21px;
+ border-radius:9px;
+ font-size:13px;
+ font-weight:600;
+ display:inline-block;
+ transition:.25s;
+}
+
+.primary{
+ background:linear-gradient(100deg,#2563eb,#7c3aed);
+ color:white;
+}
+
+.secondary{
+ border:1px solid var(--border);
+ background:var(--surface);
+}
+
+.btn:hover{transform:translateY(-3px)}
+
+section{padding:75px 0}
+
+.section-label{
+ color:var(--blue);
+ text-transform:uppercase;
+ font-size:11px;
+ letter-spacing:3px;
+ font-weight:700;
+}
+
+.section-title{
+ font-size:32px;
+ margin:8px 0 12px;
+}
+
+.section-desc{
+ color:var(--muted);
+ max-width:650px;
+ font-size:14px;
+ margin-bottom:30px;
+}
+
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:22px;
+}
+
+.card{
+ background:linear-gradient(145deg,#131d33,#0e1527);
+ border:1px solid var(--border);
+ padding:25px;
+ border-radius:15px;
+ transition:.3s;
+}
+
+.card:hover{
+ border-color:rgba(96,165,250,.4);
+ transform:translateY(-4px);
+}
+
+.card p{color:var(--muted);font-size:14px}
+
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+ margin-top:15px;
+}
+
+.info-box{
+ background:var(--surface);
+ padding:14px;
+ border-radius:10px;
+}
+
+.info-box small{
+ color:var(--muted);
+ display:block;
+ font-size:11px;
+}
+
+.info-box strong{font-size:13px}
+
+.skills-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+
+.skill{
+ padding:20px;
+ border:1px solid var(--border);
+ border-radius:13px;
+ background:var(--card);
+}
+
+.skill .symbol{
+ font-size:24px;
+ margin-bottom:10px;
+}
+
+.skill h3{font-size:15px;margin-bottom:5px}
+.skill p{font-size:12px;color:var(--muted)}
+
+.project-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:18px;
+}
+
+.project-card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:24px;
+}
+
+.project-card .number{
+ font-size:12px;
+ color:var(--blue);
+ letter-spacing:2px;
+}
+
+.project-card h3{margin:12px 0 8px}
+.project-card p{font-size:13px;color:var(--muted)}
+
+.tags{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:17px;
+}
+
+.tags span{
+ font-size:10px;
+ padding:5px 10px;
+ background:#202d48;
+ color:#bfdbfe;
+ border-radius:5px;
+}
+
+.certificate{
+ display:flex;
+ align-items:center;
+ gap:15px;
+ margin-bottom:13px;
+}
+
+.certificate .icon{
+ width:42px;
+ height:42px;
+ display:grid;
+ place-items:center;
+ background:#1d3152;
+ border-radius:10px;
+ font-size:19px;
+}
+
+.certificate h3{font-size:14px}
+.certificate p{font-size:11px;color:var(--muted)}
+
+.contact-box{
+ text-align:center;
+ background:linear-gradient(135deg,#14264b,#211a40);
+ border:1px solid var(--border);
+ padding:45px 20px;
+ border-radius:18px;
+}
+
+.contact-box p{
+ color:#cbd5e1;
+ font-size:14px;
+ margin:12px auto 22px;
+ max-width:500px;
+}
+
+footer{
+ border-top:1px solid var(--border);
+ padding:25px 0;
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+}
+
+@media(max-width:700px){
+ .nav-inner{height:62px}
+ .menu-btn{display:block}
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:62px;
+  left:0;
+  width:100%;
+  background:#101629;
+  padding:20px 5%;
+  flex-direction:column;
+  align-items:flex-start;
+  border-bottom:1px solid var(--border);
+ }
+ .nav-links.open{display:flex}
+ .hero{min-height:520px}
+ .about-grid,.project-grid{grid-template-columns:1fr}
+ .skills-grid{grid-template-columns:repeat(2,1fr)}
+ section{padding:55px 0}
+ .section-title{font-size:27px}
+}
+
+@media(max-width:380px){
+ .skills-grid{grid-template-columns:1fr}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="container nav-inner">
+  <a href="#" class="logo">SOUMIK.DEV</a>
+
+  <button class="menu-btn" id="menuBtn"
+  aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <div class="nav-links" id="navLinks">
+   <a href="#about">About</a>
+   <a href="#skills">Skills</a>
+   <a href="#projects">Projects</a>
+   <a href="#certificates">Certificates</a>
+   <a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero container">
+ <div class="glow"></div>
+ <div class="hero-content">
+
+  <div class="eyebrow">✦ WELCOME TO MY DIGITAL SPACE</div>
+
+  <h1>Hi, I'm <span class="gradient">Soumik Khalder.</span></h1>
+
+  <p>
+   An aspiring technology enthusiast exploring
+   Artificial Intelligence, Data Analytics and
+   the world of software development.
+   I believe in continuous learning and building
+   something meaningful every day.
+  </p>
+
+  <div class="buttons">
+   <a href="#projects" class="btn primary">Explore My Work ↗</a>
+   <a href="#about" class="btn secondary">About Me</a>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<section id="about">
+ <div class="container">
+  <div class="section-label">01 / INTRODUCTION</div>
+  <h2 class="section-title">About Me</h2>
+  <p class="section-desc">
+   A little introduction about who I am and what I love learning.
+  </p>
+
+  <div class="about-grid">
+   <div class="card">
+    <h3>My Journey</h3>
+    <p style="margin-top:12px">
+     Hello! I'm Soumik Khalder, a student with a
+     growing interest in technology. I'm exploring
+     AI, programming, data and digital innovation.
+     My goal is to develop practical skills and
+     create useful projects.
+    </p>
+   </div>
+
+   <div class="card">
+    <h3>Quick Information</h3>
+    <div class="info-grid">
+     <div class="info-box">
+      <small>INTEREST</small>
+      <strong>Technology</strong>
+     </div>
+     <div class="info-box">
+      <small>FOCUS</small>
+      <strong>AI & Data</strong>
+     </div>
+     <div class="info-box">
+      <small>STATUS</small>
+      <strong>Learning</strong>
+     </div>
+     <div class="info-box">
+      <small>GOAL</small>
+      <strong>Build & Grow</strong>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="skills">
+ <div class="container">
+  <div class="section-label">02 / WHAT I'M LEARNING</div>
+  <h2 class="section-title">Skills & Interests</h2>
+  <p class="section-desc">
+   Technologies and areas I'm currently exploring.
+  </p>
+
+  <div class="skills-grid">
+   <div class="skill">
+    <div class="symbol">🤖</div>
+    <h3>Artificial Intelligence</h3>
+    <p>Exploring AI tools and applications.</p>
+   </div>
+
+   <div class="skill">
+    <div class="symbol">📊</div>
+    <h3>Data Analytics</h3>
+    <p>Learning data and visualisation.</p>
+   </div>
+
+   <div class="skill">
+    <div class="symbol">💻</div>
+    <h3>Programming</h3>
+    <p>Beginning my coding journey.</p>
+   </div>
+
+   <div class="skill">
+    <div class="symbol">📈</div>
+    <h3>Digital Marketing</h3>
+    <p>Exploring online marketing.</p>
+   </div>
+
+   <div class="skill">
+    <div class="symbol">🎨</div>
+    <h3>Creative Design</h3>
+    <p>Visual content and design.</p>
+   </div>
+
+   <div class="skill">
+    <div class="symbol">🧠</div>
+    <h3>Prompt Engineering</h3>
+    <p>Learning effective AI prompting.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="container">
+  <div class="section-label">03 / MY WORK</div>
+  <h2 class="section-title">Featured Projects</h2>
+  <p class="section-desc">
+   Personal projects and practical experiments.
+  </p>
+
+  <div class="project-grid">
+   <div class="project-card">
+    <div class="number">PROJECT 01</div>
+    <h3>Personal Portfolio</h3>
+    <p>
+     My personal portfolio website built using
+     HTML and CSS and hosted with GitHub Pages.
+    </p>
+    <div class="tags">
+     <span>HTML</span><span>CSS</span><span>GitHub Pages</span>
+    </div>
+    <p style="margin-top:15px">
+     <a href="https://github.com/soumikhalder-dev">
+      View GitHub ↗
+     </a>
+    </p>
+   </div>
+
+   <div class="project-card">
+    <div class="number">PROJECT 02</div>
+    <h3>More Projects Coming Soon</h3>
+    <p>
+     I'm working towards building more practical
+     projects as I develop my technical skills.
+    </p>
+    <div class="tags">
+     <span>Learning</span><span>Experimenting</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="certificates">
+ <div class="container">
+  <div class="section-label">04 / ACHIEVEMENTS</div>
+  <h2 class="section-title">Certificates</h2>
+  <p class="section-desc">
+   A record of courses and certifications I complete.
+  </p>
+
+  <div class="card">
+   <div class="certificate">
+    <div class="icon">🏆</div>
+    <div>
+     <h3>Certificates Coming Soon</h3>
+     <p>My verified learning achievements will appear here.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="contact-box">
+   <div class="section-label">05 / GET IN TOUCH</div>
+   <h2 class="section-title">Let's Connect</h2>
+   <p>
+    Interested in technology, learning and
+    meaningful projects? Feel free to connect
+    with me through my professional profiles.
+   </p>
+
+   <div class="buttons" style="justify-content:center">
+    <a class="btn primary"
+    href="https://github.com/soumikhalder-dev">
+     GitHub ↗
+    </a>
+    <a class="btn secondary"
+    href="https://www.linkedin.com/">
+     LinkedIn ↗
+    </a>
+   </div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  © 2027 Soumik Khalder. Built with curiosity and passion.
+  <br>Learning Today • Building Tomorrow
+ </div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+ const opened=navLinks.classList.toggle("open");
+ menuBtn.setAttribute("aria-expanded",opened);
+ menuBtn.textContent=opened?"✕":"☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded","false");
+  menuBtn.textContent="☰";
+ });
+});
+</script>
+
+</body>
+</html>
